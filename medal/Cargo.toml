@@ -1,0 +1,9 @@
+[package]
+name = "medal"
+version = "0.1.3"
+edition.workspace = true
+authors.workspace = true
+default-run = "medal"
+
+[dependencies]
+luau-lifter = { path = "../luau-lifter" }

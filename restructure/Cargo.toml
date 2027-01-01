@@ -1,0 +1,12 @@
+[package]
+name = "restructure"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+shiny-graph = { path = "../shiny-graph" }
+ast = { path="../ast" }
+cfg = { path = "../cfg" }
+
+shiny-core = { path = "../shiny-core" }

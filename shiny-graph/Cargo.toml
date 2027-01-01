@@ -1,0 +1,9 @@
+[package]
+name = "shiny-graph"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT"
+description = "Native directed graph primitives and algorithms for Shiny"
+
+[dependencies]
+shiny-core = { path = "../shiny-core" }
