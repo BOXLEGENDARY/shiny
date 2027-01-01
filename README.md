@@ -51,8 +51,7 @@ Run the web-server on your actual machine.
 
 If you are using an emulator, `localhost` will not work since that will refer to the emulator's device.
 Instead, we must use `10.0.2.2` instead.
-To test if everything is working, on your actual machine [http://localhost:3000/] should load fine, and on the emulator's browser, [http://10.0.2.2:3000/] should load. If your emulator is giving you HTTP connection fail errors, then you can try [ngrok](https://ngrok.com/) instead.
-
+To test if everything is working, on your actual machine [http://localhost:3000/] should load fine, and on the emulator's browser, [http://10.0.2.2:3000/] should load.
 ```lua
 getgenv().decompile = function(script_instance)
   local bytecode = getscriptbytecode(script_instance)
