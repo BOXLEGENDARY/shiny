@@ -68,14 +68,6 @@ end
 
 ```
 
-## Building
-
-```bash
-cargo build --release
-```
-
-This needs a nightly toolchain (see `rust-toolchain`). There are no external dependencies.
-
 ## License
 
 The [original license](https://github.com/shrimp-nz/medal/blob/main/LICENSE.txt) for medal is retained, but the license for this fork has been changed to stop people from profiting from open source work for free.
