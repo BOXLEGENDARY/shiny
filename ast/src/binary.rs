@@ -154,11 +154,11 @@ impl<'a: 'b, 'b> Reduce for Binary {
             (
                 RValue::Binary(Binary {
                     left:
-                        box value @ RValue::Unary(Unary {
+                        deref!(value @ RValue::Unary(Unary {
                             operation: UnaryOperation::Not,
                             ..
-                        }),
-                    right: box RValue::Literal(Literal::Boolean(true)),
+                        })),
+                    right: deref!(RValue::Literal(Literal::Boolean(true))),
                     operation: BinaryOperation::And,
                 }),
                 RValue::Literal(Literal::Boolean(false)),

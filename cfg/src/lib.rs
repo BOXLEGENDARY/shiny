@@ -1,4 +1,4 @@
-#![feature(box_patterns)]
+#![feature(deref_patterns)]
 #![feature(box_into_inner)]
 #![feature(if_let_guard)]
 #![feature(iter_order_by)]

@@ -458,7 +458,7 @@ fn make_bool_conditional(
             None if !then_value.has_side_effects() => {
                 let value = match &r#if.condition {
                     ast::RValue::Binary(ast::Binary {
-                        right: box value,
+                        right: deref!(value),
                         operation: ast::BinaryOperation::And,
                         ..
                     }) => value,
@@ -485,7 +485,7 @@ fn make_bool_conditional(
             let cond =
                 std::mem::replace(&mut r#if.condition, ast::Literal::Nil.into()).reduce_condition();
             if let ast::RValue::Unary(ast::Unary {
-                box value,
+                value: deref!(value),
                 operation: ast::UnaryOperation::Not,
             }) = cond
             {
@@ -816,8 +816,8 @@ fn match_method_call(call: &ast::Call) -> Option<(&ast::RValue, &str)> {
     if !call.arguments.is_empty()
         && !call.arguments[0].has_side_effects()
         && let Some(ast::Index {
-            box left,
-            right: box ast::RValue::Literal(ast::Literal::String(index)),
+            left: deref!(left),
+            right: deref!(ast::RValue::Literal(ast::Literal::String(index))),
         }) = call.value.as_index()
         && left == &call.arguments[0]
     {

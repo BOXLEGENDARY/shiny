@@ -595,15 +595,15 @@ impl<'a, W: fmt::Write> Formatter<'a, W> {
                     let mut index = index;
                     let mut valid = true;
                     loop {
-                        if let box RValue::Literal(Literal::String(key)) = &index.right
+                        if let deref!(RValue::Literal(Literal::String(key))) = &index.right
                             && Self::is_valid_name(key)
                         {
                             match index.left {
-                                box RValue::Index(ref i) => {
+                                deref!(RValue::Index(ref i)) => {
                                     index = i;
                                     continue;
                                 }
-                                box RValue::Global(_) | box RValue::Local(_) => {}
+                                deref!(RValue::Global(_)) | deref!(RValue::Local(_)) => {}
                                 _ => valid = false,
                             }
                         } else {
