@@ -83,7 +83,7 @@ jobs:
           
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "./medal -> target"
+          workspaces: ". -> target"
           
       - name: Build binary (Non-Android)
         if: ${{ !contains(matrix.target, 'android') }}
